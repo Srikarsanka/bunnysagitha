@@ -62,8 +62,7 @@ export const ABOUT_DATA: AboutData = {
   location: 'Hyderabad, IN',
   socialLinks: SOCIAL_LINKS,
   emailLabel: 'Email',
-  // TODO: replace with real content.
-  emailAddress: 'hello@bunnysangitha.com',
+  emailAddress: 'bunnysangitha2424@gmail.com',
   // TODO: replace with real content (add URL string to show Download CV link).
   resumeUrl: '',
   // TODO: replace with real content.

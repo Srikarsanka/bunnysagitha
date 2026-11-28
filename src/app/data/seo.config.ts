@@ -6,15 +6,13 @@
 
 export interface SeoConfig {
   name: string;
+  alternateNames: readonly string[];
   initials: string;
   role: string;
-  /** TODO: replace with real content. */
-  productionHouse: string;
-  /** TODO: replace with real content. */
   city: string;
-  /** TODO: replace with real content. */
   country: string;
   specialty: string;
+  knowsAbout: readonly string[];
   siteUrl: string;
   title: string;
   description: string;
@@ -24,7 +22,6 @@ export interface SeoConfig {
   youtubeHandle: string;
   youtubeUrl: string;
   sameAs: readonly string[];
-  /** TODO: replace with real content. */
   email: string;
   /** TODO: replace with exported PNG at src/assets/og-image.png. */
   ogImagePath: string;
@@ -34,20 +31,28 @@ export interface SeoConfig {
 }
 
 const SITE_URL = 'https://www.bunnysangitha.in';
-const OG_IMAGE_PATH = '/assets/og-image.png'; // TODO: replace with exported file at src/assets/og-image.png.
+const OG_IMAGE_PATH = '/assets/og-image.png';
 
 export const SEO_CONFIG: SeoConfig = {
-  name: 'BunnySangitha',
+  name: 'Bunny Sangitha',
+  alternateNames: ['BunnySangitha', 'BunnyS', 'Bunny Sangeetha', 'Bunny Sangeeta'],
   initials: 'BS',
-  role: 'Video Editor',
-  productionHouse: '[Production House]', // TODO: replace with real content.
+  role: 'Video Editor & 3D Animator',
   city: 'Hyderabad',
   country: 'IN',
-  specialty: 'video editing, animation, color grading, and 3D modeling',
+  specialty: 'video editing, 3D animation, trailer cuts, promo cuts, color grading, and 3D modeling',
+  knowsAbout: [
+    'Video Editing',
+    '3D Animation',
+    '3D Modeling',
+    'Color Grading',
+    'Trailer Cuts',
+    'Promo Cuts',
+  ],
   siteUrl: `${SITE_URL}/`,
-  title: 'BunnySangitha | Video Editor',
+  title: 'Bunny Sangitha | Official Video Editor Portfolio',
   description:
-    'BunnySangitha is a video editor in Hyderabad, IN, specializing in video editing, animation, color grading, and 3D modeling for brands and creators.',
+    'Explore the official portfolio of Bunny Sangitha (BunnySangitha), a professional video editor and 3D animator showcasing trailer cuts, promos, and edits.',
   instagramUrl: 'https://www.instagram.com/bunny_sangitha/',
   twitterHandle: '@bunnysangitha',
   twitterUrl: 'https://x.com/bunnysangitha',
@@ -58,9 +63,9 @@ export const SEO_CONFIG: SeoConfig = {
     'https://x.com/bunnysangitha',
     'https://www.youtube.com/@bunnysangitha',
   ],
-  email: 'hello@bunnysangitha.com', // TODO: replace with real content.
+  email: 'bunnysangitha2424@gmail.com',
   ogImagePath: OG_IMAGE_PATH,
   ogImageUrl: `${SITE_URL}${OG_IMAGE_PATH}`,
-  ogImageAlt: 'BunnySangitha — Video Editor portfolio preview card',
+  ogImageAlt: 'Bunny Sangitha (BunnySangitha) — Official Video Editor Portfolio',
   ogLocale: 'en_US',
 };

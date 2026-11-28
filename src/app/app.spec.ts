@@ -93,10 +93,10 @@ describe('App (Steps 2-5: Complete Page Sections & Footer)', () => {
       allCategories.some((text) => text?.includes('Promo Cuts') || text?.includes('Edits'))
     ).toBe(false);
     expect(cards[0].querySelector('img')?.getAttribute('alt')).toBe(
-      'Panja Title Card, 3D Animation by BunnySangitha'
+      'Panja Title Card, 3D Animation by Bunny Sangitha'
     );
     expect(compiled.querySelector('section#home .sr-only')?.textContent).toContain(
-      'BunnySangitha is a video editor'
+      'Bunny Sangitha (BunnySangitha)'
     );
 
     // Open modal via click on first card
