@@ -1,0 +1,144 @@
+// =============================================================================
+// Hero — Reference Photo-Led Stage with Jaro Display Font & Red Accent
+// =============================================================================
+
+:host {
+  --hero-bg: #0a0a0a;
+  --hero-fg: #f1eeea;
+  --hero-red2: #e0414a;
+  --hero-logo-red: #ff2a3d;
+  --hero-font: 'Jaro', sans-serif;
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero {
+  position: relative;
+  min-height: clamp(600px, 92svh, 900px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: 72px;
+  background-color: var(--hero-bg);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        to top,
+        var(--hero-bg) 4%,
+        rgba(10, 10, 10, 0.74) 34%,
+        rgba(10, 10, 10, 0) 64%
+      ),
+      linear-gradient(90deg, rgba(10, 10, 10, 0.55), rgba(10, 10, 10, 0) 55%);
+  }
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 24%;
+    filter: grayscale(1) contrast(1.12) brightness(0.9);
+    animation: drift 20s ease-out both;
+  }
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+.hero-copy {
+  padding-block: clamp(40px, 6vw, 80px);
+  font-family: var(--hero-font);
+  font-optical-sizing: auto;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--hero-font);
+  font-optical-sizing: auto;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--hero-red2);
+
+  li + li::before {
+    content: '\00b7';
+    margin-right: 20px;
+  }
+}
+
+.hero-title {
+  margin: 0.2em 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.24em;
+  font-family: var(--hero-font);
+  font-optical-sizing: auto;
+  font-size: clamp(3rem, 9.5vw, 8.2rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--hero-fg);
+}
+
+.hero-title__base {
+  color: #fff;
+}
+
+.hero-title__accent {
+  color: var(--hero-logo-red);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: clamp(620px, 100svh, 820px);
+  }
+
+  .tags {
+    letter-spacing: 0.2em;
+    font-size: 0.875rem;
+
+    li + li::before {
+      display: none;
+    }
+  }
+
+  .photo img {
+    object-position: 55% 22%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo img {
+    animation: none;
+  }
+}

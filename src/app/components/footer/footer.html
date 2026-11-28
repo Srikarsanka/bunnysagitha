@@ -1,0 +1,32 @@
+<footer class="footer">
+  <div class="container">
+    <hr class="footer__rule" />
+
+    <div class="footer__row">
+      <p class="footer__copy">
+        &copy; {{ currentYear }} {{ contact.copyrightName }}
+      </p>
+
+      <nav class="footer__nav" aria-label="Footer navigation">
+        @for (link of navLinks; track link.targetId) {
+          <a
+            class="footer__link"
+            [href]="'#' + link.targetId"
+            (click)="scrollToTarget($event, link.targetId)"
+          >
+            {{ link.label }}
+          </a>
+        }
+      </nav>
+
+      <a
+        class="footer__top"
+        href="#home"
+        (click)="scrollToTarget($event, 'home')"
+      >
+        <span>Back to top</span>
+        <span class="footer__top-arrow" aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </div>
+</footer>

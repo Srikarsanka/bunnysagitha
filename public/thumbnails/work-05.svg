@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#111111" />
+  <rect x="220" y="96" width="840" height="528" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" />
+  <rect x="420" y="210" width="440" height="300" fill="none" stroke="#C81E1E" stroke-opacity="0.7" stroke-width="1" />
+  <text x="72" y="132" fill="#FFFFFF" fill-opacity="0.55" font-family="monospace" font-size="16" letter-spacing="4">FRAME 05 / COMMERCIAL</text>
+</svg>

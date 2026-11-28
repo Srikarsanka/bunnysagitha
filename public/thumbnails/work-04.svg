@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#111111" />
+  <line x1="360" y1="60" x2="360" y2="660" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" />
+  <line x1="920" y1="60" x2="920" y2="660" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" />
+  <line x1="120" y1="260" x2="1160" y2="260" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" />
+  <line x1="120" y1="460" x2="1160" y2="460" stroke="#C81E1E" stroke-opacity="0.7" stroke-width="1" />
+  <text x="72" y="132" fill="#FFFFFF" fill-opacity="0.55" font-family="monospace" font-size="16" letter-spacing="4">FRAME 04 / DIRECTOR CUT</text>
+</svg>

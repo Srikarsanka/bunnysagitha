@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#FFFFFF" />
+  <text
+    x="29"
+    y="42"
+    text-anchor="middle"
+    fill="#111111"
+    font-family="'Playfair Display', Georgia, 'Times New Roman', serif"
+    font-size="28"
+    font-weight="400"
+    letter-spacing="-1"
+  >BS</text>
+  <circle cx="49" cy="40" r="3.5" fill="#C81E1E" />
+</svg>

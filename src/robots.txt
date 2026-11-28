@@ -1,0 +1,5 @@
+# TODO: Update Sitemap URL after connecting your final domain (match src/app/data/seo.config.ts)
+User-agent: *
+Allow: /
+
+Sitemap: https://bunnysangitha.vercel.app/sitemap.xml

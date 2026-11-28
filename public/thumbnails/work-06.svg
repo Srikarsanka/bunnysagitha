@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#111111" />
+  <rect x="96" y="72" width="1088" height="576" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" />
+  <line x1="640" y1="220" x2="640" y2="500" stroke="#C81E1E" stroke-width="1" />
+  <line x1="500" y1="360" x2="780" y2="360" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1" />
+  <text x="72" y="132" fill="#FFFFFF" fill-opacity="0.55" font-family="monospace" font-size="16" letter-spacing="4">FRAME 06 / NARRATIVE FILM</text>
+</svg>

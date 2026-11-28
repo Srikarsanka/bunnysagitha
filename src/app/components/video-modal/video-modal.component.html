@@ -1,0 +1,89 @@
+@if (project(); as activeProject) {
+  <div
+    #dialogContainer
+    class="video-modal"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="activeProject.title"
+    (click)="onBackdropClick($event)"
+  >
+    <div class="video-modal__top">
+      <button
+        #closeButton
+        type="button"
+        class="video-modal__close"
+        aria-label="Close video modal"
+        (click)="close()"
+      >
+        <span>Close</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <line x1="2" y1="2" x2="14" y2="14" stroke="currentColor" stroke-width="1.25" />
+          <line x1="14" y1="2" x2="2" y2="14" stroke="currentColor" stroke-width="1.25" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="video-modal__frame-wrap">
+      <div class="video-modal__player">
+        @if (activeProject.videoType === 'mp4') {
+          @if (safeMp4Url(); as mp4Src) {
+            <video
+              class="video-modal__media"
+              controls
+              autoplay
+              playsinline
+              [src]="mp4Src"
+              [poster]="activeProject.thumbnail"
+            ></video>
+          }
+        } @else {
+          @if (safeEmbedUrl(); as embedSrc) {
+            <iframe
+              class="video-modal__media"
+              [src]="embedSrc"
+              [title]="activeProject.title"
+              allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          }
+        }
+      </div>
+
+      <hr class="video-modal__rule" />
+
+      <div class="video-modal__meta">
+        <div class="video-modal__primary">
+          <h3 class="video-modal__title">{{ activeProject.title }}</h3>
+          <p class="video-modal__client">{{ activeProject.client }}</p>
+        </div>
+        <div class="video-modal__secondary">
+          <span>{{ activeProject.role }}</span>
+          <span aria-hidden="true">/</span>
+          <span>{{ activeProject.year }}</span>
+        </div>
+      </div>
+
+      <div class="video-modal__nav">
+        <button
+          type="button"
+          class="video-modal__nav-btn"
+          [disabled]="!hasPrev()"
+          (click)="previous.emit()"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Prev</span>
+        </button>
+
+        <button
+          type="button"
+          class="video-modal__nav-btn"
+          [disabled]="!hasNext()"
+          (click)="next.emit()"
+        >
+          <span>Next</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,110 @@
+<section
+  id="contact"
+  class="contact"
+  [class.contact--red]="data.variant === 'red'"
+  aria-labelledby="contact-title"
+>
+  <div class="container">
+    <hr class="contact__top-rule" />
+
+    <header class="contact__header">
+      <p class="contact__eyebrow">
+        <span class="contact__eyebrow-rule" aria-hidden="true"></span>
+        <span>{{ data.eyebrow }}</span>
+      </p>
+    </header>
+
+    <div
+      #contactBody
+      class="contact__body"
+      [class.contact__body--revealed]="isRevealed()"
+    >
+      <!-- Huge Masked Serif Statement -->
+      <h2 id="contact-title" class="contact__statement">
+        @for (line of data.statementLines; track line; let idx = $index) {
+          <span class="contact__line-mask">
+            <span
+              class="contact__line"
+              [class.contact__line--accent]="data.highlightLineIndex === idx"
+              [style.transition-delay]="idx * 120 + 'ms'"
+            >{{ line }}</span>
+          </span>
+        }
+      </h2>
+
+      <!-- Large Email CTA + Copy Action -->
+      <div class="contact__email-row contact__fade">
+        <a class="contact__email" [href]="'mailto:' + data.email">
+          <span>{{ data.email }}</span>
+          <span class="contact__email-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <button
+          type="button"
+          class="contact__copy"
+          [class.contact__copy--copied]="copyStatus() === 'copied'"
+          (click)="copyEmail()"
+        >
+          {{ copyLabel() }}
+        </button>
+
+        <span class="sr-only" aria-live="polite">
+          @if (copyStatus() === 'copied') {
+            Email address copied to clipboard.
+          } @else if (copyStatus() === 'failed') {
+            Could not copy email address automatically.
+          }
+        </span>
+      </div>
+
+      <!-- Hairline-Separated Studio Details -->
+      <div class="contact__details contact__fade">
+        <div class="contact__detail">
+          <span class="contact__detail-label">Social</span>
+          <ul class="contact__social-list">
+            @for (social of data.socialLinks; track social.platform) {
+              <li>
+                <a
+                  class="contact__detail-link"
+                  [href]="social.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{{ social.platform }}</span>
+                  <span class="contact__social-handle">{{ social.handle }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div class="contact__detail">
+          <span class="contact__detail-label">Location</span>
+          <span class="contact__detail-value">{{ data.location }}</span>
+        </div>
+
+        <div class="contact__detail">
+          <span class="contact__detail-label">Availability</span>
+          <span class="contact__detail-value contact__availability">
+            <span class="contact__status-dot" aria-hidden="true"></span>
+            <span>{{ data.availability }}</span>
+          </span>
+        </div>
+      </div>
+
+      @if (data.resumeUrl) {
+        <div class="contact__cv-wrap contact__fade">
+          <a
+            class="contact__cv"
+            [href]="data.resumeUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Download CV</span>
+            <span class="contact__cv-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>

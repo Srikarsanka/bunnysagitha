@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#111111" />
+  <rect x="64" y="130" width="1152" height="460" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1" />
+  <line x1="64" y1="130" x2="1216" y2="590" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1" />
+  <line x1="1216" y1="130" x2="64" y2="590" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1" />
+  <line x1="590" y1="360" x2="690" y2="360" stroke="#C81E1E" stroke-width="1" />
+  <text x="72" y="102" fill="#FFFFFF" fill-opacity="0.55" font-family="monospace" font-size="16" letter-spacing="4">FRAME 03 / FILM 2.39:1</text>
+</svg>

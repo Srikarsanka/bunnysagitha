@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <rect width="800" height="1000" fill="#111111" />
+  <rect x="48" y="48" width="704" height="904" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" />
+  <line x1="400" y1="160" x2="400" y2="840" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+  <line x1="140" y1="440" x2="660" y2="440" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+  <circle cx="400" cy="400" r="96" fill="none" stroke="#C81E1E" stroke-opacity="0.65" stroke-width="1" />
+  <text x="72" y="916" fill="#FFFFFF" fill-opacity="0.55" font-family="monospace" font-size="16" letter-spacing="4">PORTRAIT 4:5 / PLACEHOLDER</text>
+</svg>

@@ -1,0 +1,128 @@
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="container">
+    <hr class="about__top-rule" />
+
+    <!-- Editorial Header -->
+    <header class="about__header">
+      <p class="about__eyebrow">
+        <span class="about__eyebrow-rule" aria-hidden="true"></span>
+        <span>{{ data.eyebrow }}</span>
+      </p>
+    </header>
+
+    <!-- 12-Column Editorial Grid -->
+    <div
+      #aboutLayout
+      class="about__layout"
+      [class.about__layout--revealed]="isRevealed()"
+    >
+      <!-- Left: 5-Column Portrait -->
+      <figure class="about__portrait-col">
+        <div class="about__portrait-frame">
+          <img
+            class="about__portrait"
+            [src]="data.portraitUrl"
+            [alt]="data.portraitAlt"
+            width="800"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        @if (data.portraitCaption) {
+          <figcaption class="about__caption">{{ data.portraitCaption }}</figcaption>
+        }
+      </figure>
+
+      <!-- Right: 7-Column Credits & Statement -->
+      <div class="about__content-col">
+        <h2 id="about-title" class="about__statement about__reveal about__reveal--1">
+          @for (segment of statementSegments(); track $index) {<span [class.about__statement-accent]="segment.highlighted">{{ segment.text }}</span>}
+        </h2>
+
+        <p class="about__bio about__reveal about__reveal--2">
+          {{ data.bio }}
+        </p>
+
+        <!-- Hairline-Separated Studio Credits -->
+        <dl class="about__info about__reveal about__reveal--3">
+          <div class="about__row">
+            <dt class="about__label">Role</dt>
+            <dd class="about__value">{{ data.role }}</dd>
+          </div>
+
+          <div class="about__row">
+            <dt class="about__label">Services</dt>
+            <dd class="about__value">{{ data.services.join(', ') }}</dd>
+          </div>
+
+          <div class="about__row">
+            <dt class="about__label">Tools</dt>
+            <dd class="about__value">
+              @for (tool of data.tools; track tool; let isLast = $last) {
+                <span>{{ tool }}</span>
+                @if (!isLast) {
+                  <span class="about__slash" aria-hidden="true">/</span>
+                }
+              }
+            </dd>
+          </div>
+
+          <div class="about__row">
+            <dt class="about__label">Experience</dt>
+            <dd class="about__value">{{ data.experience }}</dd>
+          </div>
+
+          <div class="about__row">
+            <dt class="about__label">Location</dt>
+            <dd class="about__value">{{ data.location }}</dd>
+          </div>
+        </dl>
+
+        <!-- Direct Contact & Optional CV Links -->
+        <div class="about__actions about__reveal about__reveal--4">
+          @for (social of data.socialLinks; track social.platform) {
+            <a
+              class="about__link"
+              [href]="social.url"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{{ social.platform }}</span>
+              <span class="about__arrow" aria-hidden="true">→</span>
+            </a>
+          }
+
+          <a class="about__link" [href]="'mailto:' + data.emailAddress">
+            <span>{{ data.emailLabel }}</span>
+            <span class="about__arrow" aria-hidden="true">→</span>
+          </a>
+
+          @if (data.resumeUrl) {
+            <a
+              class="about__link"
+              [href]="data.resumeUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Download CV</span>
+              <span class="about__arrow" aria-hidden="true">→</span>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Optional Subtle Numbers Strip -->
+    @if (data.stats.length > 0) {
+      <div #statsStrip class="about__stats" aria-label="Career milestones">
+        @for (stat of data.stats; track stat.label; let idx = $index) {
+          <div class="about__stat">
+            <span class="about__stat-number">{{ formatStat(idx) }}</span>
+            <span class="about__stat-label">{{ stat.label }}</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

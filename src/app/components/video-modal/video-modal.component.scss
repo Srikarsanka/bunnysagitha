@@ -1,0 +1,151 @@
+// =============================================================================
+// Fullscreen Video Modal — 96% #111111 Backdrop, White Copy & Red Focus/Hover
+// =============================================================================
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: var(--color-modal-backdrop);
+  color: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  overflow-y: auto;
+  animation: modalFadeIn 0.3s ease forwards;
+
+  button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px var(--color-bg);
+  }
+}
+
+.video-modal__top {
+  position: fixed;
+  top: clamp(1rem, 3vw, 2rem);
+  right: clamp(1.25rem, 4vw, 3rem);
+  z-index: 205;
+}
+
+.video-modal__close,
+.video-modal__nav-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-nav);
+  font-weight: 500;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-bg);
+  padding-bottom: 4px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--transition-ui);
+  }
+
+  &:not(:disabled):hover::after,
+  &:not(:disabled):focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+.video-modal__frame-wrap {
+  width: 100%;
+  max-width: 80rem; // 1280px
+  margin-inline: auto;
+  padding-top: var(--space-6);
+}
+
+.video-modal__player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-text);
+  overflow: hidden;
+}
+
+.video-modal__media {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  object-fit: contain;
+}
+
+.video-modal__rule {
+  width: 100%;
+  height: 1px;
+  border: 0;
+  background-color: var(--color-white-20);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-4);
+}
+
+.video-modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+}
+
+.video-modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  color: var(--color-bg);
+  margin-bottom: var(--space-1);
+}
+
+.video-modal__client {
+  font-size: 0.925rem;
+  color: var(--color-white-70);
+}
+
+.video-modal__secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-white-70);
+}
+
+.video-modal__nav {
+  margin-top: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-modal {
+    animation: none;
+  }
+}

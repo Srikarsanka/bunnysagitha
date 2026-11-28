@@ -1,0 +1,45 @@
+@if (clients.length > 0) {
+  <section id="clients" class="clients" aria-labelledby="clients-title">
+    <div class="container">
+      <hr class="clients__top-rule" />
+
+      <header class="clients__header">
+        <h2 id="clients-title" class="clients__eyebrow">
+          <span class="clients__eyebrow-rule" aria-hidden="true"></span>
+          <span>(03) Trusted By</span>
+        </h2>
+      </header>
+
+      <ul
+        #clientsGrid
+        class="clients__grid"
+        [class.clients__grid--revealed]="isRevealed()"
+      >
+        @for (client of clients; track client.id; let idx = $index) {
+          <li
+            class="clients__cell"
+            [style.--stagger-delay]="idx * 50 + 'ms'"
+          >
+            <div class="clients__name-wrap">
+              <span class="clients__dot" aria-hidden="true"></span>
+              @if (client.logoUrl) {
+                <img
+                  class="clients__logo"
+                  [src]="client.logoUrl"
+                  [alt]="client.name"
+                  loading="lazy"
+                  decoding="async"
+                />
+              } @else {
+                <span class="clients__name">{{ client.name }}</span>
+              }
+            </div>
+            @if (client.caption) {
+              <span class="clients__caption">{{ client.caption }}</span>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}

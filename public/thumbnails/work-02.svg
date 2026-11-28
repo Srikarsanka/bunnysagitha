@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#111111" />
+  <circle cx="640" cy="360" r="190" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" />
+  <circle cx="640" cy="360" r="88" fill="none" stroke="#C81E1E" stroke-opacity="0.85" stroke-width="1" />
+  <line x1="80" y1="360" x2="1200" y2="360" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+  <text x="72" y="132" fill="#FFFFFF" fill-opacity="0.55" font-family="monospace" font-size="16" letter-spacing="4">FRAME 02 / MUSIC VIDEO</text>
+</svg>

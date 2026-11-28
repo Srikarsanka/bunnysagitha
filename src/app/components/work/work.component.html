@@ -1,0 +1,112 @@
+<section id="work" class="work" aria-labelledby="work-title">
+  <div class="container">
+    <hr class="work__top-rule" />
+
+    <!-- Editorial Header -->
+    <header class="work__header">
+      <div class="work__heading-group">
+        <p class="work__eyebrow">
+          <span class="work__eyebrow-rule" aria-hidden="true"></span>
+          <span>(01) Selected Work</span>
+        </p>
+        <h2 id="work-title" class="work__title">Selected Work</h2>
+      </div>
+      <p class="work__count">{{ projectCountLabel() }}</p>
+    </header>
+
+    <!-- Data-Driven Category Filters -->
+    <div class="work__filters" role="group" aria-label="Filter projects by category">
+      @for (category of categories(); track category) {
+        <button
+          type="button"
+          class="work__filter"
+          [class.work__filter--active]="activeFilter() === category"
+          [attr.aria-pressed]="activeFilter() === category"
+          (click)="selectFilter(category)"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+
+    <!-- Asymmetric 12-Column Grid -->
+    <div class="work__grid" [class.work__grid--fading]="isFiltering()">
+      @for (project of filteredProjects(); track project.id; let idx = $index) {
+        <article
+          #workCardEl
+          class="work-card"
+          [class.work-card--revealed]="isRevealed(project.id)"
+          [attr.data-project-id]="project.id"
+          [style.--reveal-delay]="(idx % 2) * 90 + 'ms'"
+        >
+          <button
+            type="button"
+            class="work-card__trigger"
+            [attr.aria-label]="'Play ' + project.title + ', ' + project.category"
+            (click)="openProject(project, $event)"
+            (mouseenter)="onCardMouseEnter(project)"
+            (mouseleave)="onCardMouseLeave(project)"
+          >
+            <div class="work-card__media">
+              <img
+                class="work-card__thumb"
+                [src]="project.thumbnail"
+                [attr.srcset]="project.thumbnail + ' 1280w'"
+                sizes="(min-width: 1024px) 55vw, (min-width: 768px) 46vw, 94vw"
+                [alt]="project.title + ', ' + project.category + ' by ' + editorName"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+
+              @if (shouldRenderPreview(project)) {
+                <video
+                  #previewVideoEl
+                  class="work-card__preview"
+                  [class.work-card__preview--active]="isPreviewPlaying(project.id)"
+                  [attr.data-preview-id]="project.id"
+                  [src]="project.previewUrl"
+                  preload="auto"
+                  [muted]="true"
+                  muted
+                  loop
+                  playsinline
+                  aria-hidden="true"
+                  (loadeddata)="onPreviewReady(project.id)"
+                  (canplay)="onPreviewReady(project.id)"
+                  (playing)="onPreviewReady(project.id)"
+                  (error)="onPreviewError(project.id)"
+                ></video>
+              }
+
+              <div class="work-card__play" aria-hidden="true">
+                <span class="work-card__play-ring">Play</span>
+              </div>
+            </div>
+
+            <div class="work-card__info">
+              <div class="work-card__row-top">
+                <div class="work-card__heading">
+                  <span class="work-card__index">{{ formatIndex(idx) }}</span>
+                  <span class="work-card__title">{{ project.title }}</span>
+                </div>
+                <span class="work-card__meta-right">{{ project.category }} · {{ project.year }}</span>
+              </div>
+              <div class="work-card__meta-sub">{{ project.client }} — {{ project.role }}</div>
+            </div>
+          </button>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<app-video-modal
+  [project]="selectedProject()"
+  [hasPrev]="hasPrev()"
+  [hasNext]="hasNext()"
+  (closed)="closeModal()"
+  (previous)="showPrevProject()"
+  (next)="showNextProject()"
+/>

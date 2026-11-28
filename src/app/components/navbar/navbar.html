@@ -1,0 +1,50 @@
+<header class="navbar" [class.navbar--scrolled]="isScrolled()" [class.navbar--hidden]="isHidden()">
+  <div class="navbar__inner">
+    <a class="navbar__wordmark" href="#home" (click)="scrollToSection($event, 'home')">
+      {{ config.wordmark }}
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="navbar__nav" aria-label="Primary">
+      @for (link of config.navLinks; track link.targetId) {
+      <a class="navbar__link" [href]="'#' + link.targetId" (click)="scrollToSection($event, link.targetId)">
+        {{ link.label }}
+      </a>
+      }
+    </nav>
+
+    <!-- Mobile 2-Line Menu Toggle -->
+    <button #mobileOpenBtn type="button" class="navbar__toggle" aria-label="Open navigation menu"
+      aria-controls="mobile-nav-overlay" [attr.aria-expanded]="isMobileMenuOpen()" (click)="openMobileMenu()">
+      <span class="navbar__toggle-line" aria-hidden="true"></span>
+      <span class="navbar__toggle-line" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Full-Screen Mobile Menu Overlay -->
+@if (isMobileMenuOpen()) {
+<div id="mobile-nav-overlay" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+  <div class="mobile-menu__top">
+    <a class="mobile-menu__wordmark" href="#home" (click)="scrollToSection($event, 'home')">
+      {{ config.wordmark }}
+    </a>
+
+    <button #mobileCloseBtn type="button" class="mobile-menu__close" aria-label="Close navigation menu"
+      (click)="closeMobileMenu()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <line x1="5" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="1.5" />
+        <line x1="19" y1="5" x2="5" y2="19" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="mobile-menu__nav" aria-label="Mobile sections">
+    @for (link of config.navLinks; track link.targetId) {
+    <a class="mobile-menu__link" [href]="'#' + link.targetId" (click)="scrollToSection($event, link.targetId)">
+      {{ link.label }}
+    </a>
+    }
+  </nav>
+</div>
+}
