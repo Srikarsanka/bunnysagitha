@@ -15,7 +15,6 @@ export interface SeoConfig {
   /** TODO: replace with real content. */
   country: string;
   specialty: string;
-  /** TODO: replace with real content (final production domain). */
   siteUrl: string;
   title: string;
   description: string;
@@ -34,7 +33,7 @@ export interface SeoConfig {
   ogLocale: string;
 }
 
-const SITE_URL = 'https://bunnysangitha.vercel.app'; // TODO: replace with final domain.
+const SITE_URL = 'https://www.bunnysangitha.in';
 const OG_IMAGE_PATH = '/assets/og-image.png'; // TODO: replace with exported file at src/assets/og-image.png.
 
 export const SEO_CONFIG: SeoConfig = {

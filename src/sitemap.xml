@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO: Update <loc> to your final production domain (match src/app/data/seo.config.ts) -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bunnysangitha.vercel.app/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://www.bunnysangitha.in/</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>
