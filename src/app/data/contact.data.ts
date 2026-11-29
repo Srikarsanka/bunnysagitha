@@ -22,6 +22,7 @@ export interface ContactData {
   /** Optional CV/resume URL; link renders only when non-empty. */
   resumeUrl?: string;
   copyrightName: string;
+  creatorEmail: string;
 }
 
 export const CONTACT_DATA: ContactData = {
@@ -38,4 +39,5 @@ export const CONTACT_DATA: ContactData = {
   // TODO: replace with real content (add CV URL to render Download CV link).
   resumeUrl: '',
   copyrightName: 'BunnySangitha',
+  creatorEmail: 'sankasrikar@gmail.com',
 };

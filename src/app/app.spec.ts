@@ -359,5 +359,10 @@ describe('App (Steps 2-5: Complete Page Sections & Footer)', () => {
     const footer = compiled.querySelector('footer.footer');
     expect(footer?.textContent).toContain(`${new Date().getFullYear()} BunnySangitha`);
     expect(footer?.querySelector('.footer__top')?.getAttribute('href')).toBe('#home');
+    const creatorLink = footer?.querySelector<HTMLAnchorElement>('.footer__credit-link');
+    expect(footer?.querySelector('.footer__credit')?.textContent).toContain(
+      'Created and managed by sankasrikar@gmail.com'
+    );
+    expect(creatorLink?.getAttribute('href')).toBe('mailto:sankasrikar@gmail.com');
   });
 });

@@ -28,5 +28,13 @@
         <span class="footer__top-arrow" aria-hidden="true">↑</span>
       </a>
     </div>
+
+    <p class="footer__credit">
+      Created and managed by
+      <a
+        class="footer__credit-link"
+        [href]="'mailto:' + contact.creatorEmail"
+      >{{ contact.creatorEmail }}</a>
+    </p>
   </div>
 </footer>
