@@ -289,7 +289,7 @@ describe('App (Steps 2-5: Complete Page Sections & Footer)', () => {
       'Video Editor',
       'Video Editing, Animation, Color Grading, 3D Modeling',
       'Premiere Pro/After Effects/Blender',
-      '1 year',
+      '2 years',
       'Hyderabad, IN',
     ]);
 
@@ -308,6 +308,10 @@ describe('App (Steps 2-5: Complete Page Sections & Footer)', () => {
     );
 
     expect(compiled.querySelectorAll('.about__stat').length).toBe(3);
+    const statLabels = Array.from(compiled.querySelectorAll('.about__stat-label')).map((el) =>
+      el.textContent?.trim()
+    );
+    expect(statLabels).toEqual(['Projects', 'Years', 'Brands']);
   });
 
   it('should render Clients grid, Contact CTA with Copy email, and Footer', async () => {

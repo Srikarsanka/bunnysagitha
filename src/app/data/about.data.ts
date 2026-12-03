@@ -58,7 +58,7 @@ export const ABOUT_DATA: AboutData = {
     'After Effects',
     'Blender',
   ],
-  experience: '2 year',
+  experience: '2 years',
   location: 'Hyderabad, IN',
   socialLinks: SOCIAL_LINKS,
   emailLabel: 'Email',
@@ -68,7 +68,7 @@ export const ABOUT_DATA: AboutData = {
   // TODO: replace with real content.
   stats: [
     { value: 120, suffix: '+', label: 'Projects' },
-    { value: 1, label: 'Year' },
+    { value: 2, label: 'Years' },
     { value: 15, label: 'Brands' },
   ],
 };
