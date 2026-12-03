@@ -1,4 +1,4 @@
-// =============================================================================
+jiji// =============================================================================
 // About Section Content Configuration
 // Replace placeholder values marked with TODO when final copy and assets arrive.
 // =============================================================================
@@ -58,7 +58,7 @@ export const ABOUT_DATA: AboutData = {
     'After Effects',
     'Blender',
   ],
-  experience: '1 year',
+  experience: '2 year',
   location: 'Hyderabad, IN',
   socialLinks: SOCIAL_LINKS,
   emailLabel: 'Email',
